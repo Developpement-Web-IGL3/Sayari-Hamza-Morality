@@ -20,6 +20,12 @@
   background: linear-gradient(transparent 45%, rgb(13 13 13 / 65%));
   pointer-events: none;
 }
+.cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .image-theme {
   position: absolute;
   z-index: 1;

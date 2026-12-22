@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { Experience } from '../../experience';
+import { experienceCover } from '../../experience-cover';
 
 @Component({
   selector: 'app-experience-card',
@@ -8,6 +9,7 @@ import { Experience } from '../../experience';
   styleUrl: './experience-card.css',
 })
 export class ExperienceCard {
+  protected readonly experienceCover = experienceCover;
   @Input({ required: true }) experience!: Experience;
   @Output() readonly explore = new EventEmitter<string>();
 }

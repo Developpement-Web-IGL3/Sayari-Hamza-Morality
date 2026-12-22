@@ -12,6 +12,7 @@ import { finalize, of, switchMap } from 'rxjs';
 import { AuthService } from '../../../core/auth/auth.service';
 import { NarrativeSessionService } from '../../../core/narrative/narrative-session.service';
 import { ExperienceCard } from '../components/experience-card/experience-card';
+import { experienceCover } from '../experience-cover';
 import { ExperienceService } from '../experience.service';
 
 @Component({
@@ -22,6 +23,7 @@ import { ExperienceService } from '../experience.service';
   styleUrl: './experience-details.css',
 })
 export class ExperienceDetails {
+  protected readonly experienceCover = experienceCover;
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly auth = inject(AuthService);

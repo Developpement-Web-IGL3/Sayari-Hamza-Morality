@@ -1,5 +1,8 @@
 <article class="experience-card">
   <div class="image-frame">
+    @if (experienceCover(experience.id); as cover) {
+      <img class="cover" [src]="cover" alt="" loading="lazy" />
+    }
     @if (experience.theme) {
       <span class="image-theme">{{ experience.theme }}</span>
     }

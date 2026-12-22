@@ -9,6 +9,9 @@
   </section>
 } @else if (experience(); as story) {
   <section class="detail-hero" aria-labelledby="experience-title">
+    @if (experienceCover(story.id); as cover) {
+      <img class="backdrop" [src]="cover" alt="" />
+    }
     <div class="container detail-hero-content">
       <a routerLink="/experiences" class="back-link"
         ><span aria-hidden="true">←</span> All experiences</a
