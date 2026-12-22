@@ -9,6 +9,9 @@
   </section>
 } @else if (experience(); as story) {
   <section class="detail-hero" aria-labelledby="experience-title">
+    @if (experienceCover(story.id); as cover) {
+      <img class="backdrop" [src]="cover" alt="" />
+    }
     <div class="container detail-hero-content">
       <a routerLink="/experiences" class="back-link"
         ><span aria-hidden="true">←</span> All experiences</a
@@ -17,7 +20,7 @@
         <p class="eyebrow">An interactive philosophical narrative</p>
         <h1 id="experience-title" class="hero-title">{{ story.title }}</h1>
         @if (story.estimatedMinutes !== null) {
-          <p class="story-meta">{{ story.estimatedMinutes }} minutes</p>
+          <p class="story-meta">{{ story.estimatedMinutes | duration }}</p>
         }
         <div class="hero-actions">
           <button

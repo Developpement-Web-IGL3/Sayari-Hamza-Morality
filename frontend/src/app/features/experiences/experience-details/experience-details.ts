@@ -1,3 +1,5 @@
+import { httpErrorMessage } from '../../../core/http-error';
+import { DurationPipe } from '../duration.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,16 +14,18 @@ import { finalize, of, switchMap } from 'rxjs';
 import { AuthService } from '../../../core/auth/auth.service';
 import { NarrativeSessionService } from '../../../core/narrative/narrative-session.service';
 import { ExperienceCard } from '../components/experience-card/experience-card';
+import { experienceCover } from '../experience-cover';
 import { ExperienceService } from '../experience.service';
 
 @Component({
   selector: 'app-experience-details',
-  imports: [RouterLink, ExperienceCard],
+  imports: [RouterLink, ExperienceCard, DurationPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './experience-details.html',
   styleUrl: './experience-details.css',
 })
 export class ExperienceDetails {
+  protected readonly experienceCover = experienceCover;
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
@@ -79,10 +83,10 @@ export class ExperienceDetails {
             void this.router.navigate(['/play', session.sessionId]);
           }
         },
-        error: () => {
+        error: (error) => {
           if (this.experience()?.id !== experienceId) return;
           if (!this.auth.authenticated()) void this.signInToBegin(experienceId);
-          else this.beginError.set('Could not begin this experience. Try again.');
+          else this.beginError.set(httpErrorMessage(error, 'Could not begin this experience. Try again.'));
         },
       });
   }
